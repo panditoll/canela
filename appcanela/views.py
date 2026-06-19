@@ -12,8 +12,6 @@ from django.contrib import messages
 def index(request):
     return render(request, "appcanela/index.html")
 
-def menu(request):
-    return render(request, "appcanela/menu.html")
 
 def nosotros(request):
     return render(request, "appcanela/nosotros.html")

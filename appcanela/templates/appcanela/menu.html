@@ -1,164 +1,67 @@
+{% extends "appcanela/base.html" %}
 {% load static %}
 
-<!DOCTYPE html>
-<html lang="es">
+{% block title %}Cinnarolls | Menú{% endblock %}
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cinnarolls | Menú</title>
+{% block content %}
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<section class="menu-header">
+    <div class="container text-center">
 
-    <link rel="stylesheet" href="{% static 'appcanela/css/mystyle.css' %}">
-</head>
+        <p class="section-label">
+            <i class="bi bi-stars me-1"></i>
+            Nuestro menú
+        </p>
 
-<body>
+        <h1 class="section-title">
+            Cinnamon Rolls Artesanales
+        </h1>
 
-    <nav>
-        <div class="container d-flex align-items-center">
+        <p class="menu-subtitle">
+            Preparados diariamente con ingredientes frescos,
+            glaseados suaves y toppings irresistibles.
+        </p>
 
-            <a class="nav-brand" href="{% url 'index' %}">
-                <img src="{% static 'appcanela/img/logo.png' %}" alt="Logo" style="width:42px;height:42px;object-fit:contain">
-                Cinnarolls
-            </a>
+    </div>
+</section>
 
-            <div class="nav-links ms-auto d-none d-md-flex align-items-center">
-                <a href="{% url 'index' %}" class="active">Inicio</a>
-                <a href="{% url 'menu' %}">Menú</a>
-                <a href="{% url 'nosotros' %}">Nosotros</a>
-                <a href="{% url 'nosotros' %}#contacto">Contacto</a>
-            </div>
+<section class="menu-filters">
+    <div class="container">
 
-            <a class="nav-cart ms-3" href="{% url 'carrito' %}">
-                <i class="bi bi-bag"></i>
-                <span>2</span>
-            </a>
-
-            <button class="btn d-md-none ms-3 p-0 border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mobileNav">
-                <i class="bi bi-list fs-4" style="color:var(--cinnamon)"></i>
-            </button>
+        <div class="filters-wrapper">
+            <button class="filter-btn active" type="button">Todos</button>
+            <button class="filter-btn" type="button">Clásicos</button>
+            <button class="filter-btn" type="button">Chocolate</button>
+            <button class="filter-btn" type="button">Premium</button>
+            <button class="filter-btn" type="button">Especiales</button>
         </div>
 
-        <div class="collapse" id="mobileNav">
-            <div class="container py-2">
-                <a href="{% url 'index' %}" class="d-block py-2 mobile-link active-mobile">Inicio</a>
-                <a href="{% url 'menu' %}" class="d-block py-2 mobile-link">Menú</a>
-                <a href="{% url 'nosotros' %}" class="d-block py-2 mobile-link">Nosotros</a>
-                <a href="{% url 'nosotros' %}#contacto" class="d-block py-2 mobile-link">Contacto</a>
-            </div>
-        </div>
-    </nav>
+    </div>
+</section>
 
-    <section class="menu-header">
-        <div class="container text-center">
+<section class="menu-section pb-5">
+    <div class="container">
 
-            <p class="section-label">
-                <i class="bi bi-stars me-1"></i>
-                Nuestro menú
-            </p>
+        <div class="row g-4">
 
-            <h1 class="section-title">
-                Cinnamon Rolls Artesanales
-            </h1>
-
-            <p class="menu-subtitle">
-                Preparados diariamente con ingredientes frescos,
-                glaseados suaves y toppings irresistibles.
-            </p>
-
-        </div>
-    </section>
-
-    <section class="menu-filters">
-        <div class="container">
-
-            <div class="filters-wrapper">
-                <button class="filter-btn active" type="button">Todos</button>
-                <button class="filter-btn" type="button">Clásicos</button>
-                <button class="filter-btn" type="button">Chocolate</button>
-                <button class="filter-btn" type="button">Premium</button>
-                <button class="filter-btn" type="button">Especiales</button>
-            </div>
-
-        </div>
-    </section>
-
-    <section class="menu-section pb-5">
-        <div class="container">
-
-            <div class="row g-4">
-
-    {% for producto in productos %}
-        <div class="col-xl-6">
-            <div class="menu-card-item">
-
-                <div class="menu-image-wrap">
-                    {% if producto.imagen %}
-                        <img src="{{ producto.imagen.url }}" alt="{{ producto.nombre }}">
-                    {% else %}
-                        <img src="{% static 'appcanela/img/logo.png' %}" alt="{{ producto.nombre }}">
-                    {% endif %}
-                </div>
-
-                <div class="menu-card-content">
-
-                    <div class="menu-top-row">
-                        <div>
-                            <h5>{{ producto.nombre }}</h5>
-                            <small>{{ producto.categoria }}</small>
-                        </div>
-
-                        <button class="favorite-btn" type="button">
-                            <i class="bi bi-heart"></i>
-                        </button>
-                    </div>
-
-                    <p>
-                        {{ producto.descripcion }}
-                    </p>
-
-                    <div class="menu-tags">
-                        <span>{{ producto.categoria }}</span>
-                        {% if producto.disponible %}
-                            <span>Disponible</span>
-                        {% endif %}
-                    </div>
-
-                    <div class="menu-card-bottom">
-                        <span>${{ producto.precio }}</span>
-
-                        <button class="btn-cinnamon-small" type="button">
-                            Agregar
-                        </button>
-                    </div>
-
-                </div>
-            </div>
-        </div>
-    {% empty %}
-        <div class="col-12 text-center">
-            <p>No hay productos disponibles por ahora.</p>
-        </div>
-    {% endfor %}
-
-</div>
-
+            {% for producto in productos %}
                 <div class="col-xl-6">
                     <div class="menu-card-item">
 
                         <div class="menu-image-wrap">
-                            <img src="{% static 'appcanela/img/oreo.png' %}" alt="Oreo">
+                            {% if producto.imagen %}
+                                <img src="{{ producto.imagen.url }}" alt="{{ producto.nombre }}">
+                            {% else %}
+                                <img src="{% static 'appcanela/img/logo.png' %}" alt="{{ producto.nombre }}">
+                            {% endif %}
                         </div>
 
                         <div class="menu-card-content">
 
                             <div class="menu-top-row">
                                 <div>
-                                    <h5>Oreo</h5>
-                                    <small>Nuevo</small>
+                                    <h5>{{ producto.nombre }}</h5>
+                                    <small>{{ producto.categoria }}</small>
                                 </div>
 
                                 <button class="favorite-btn" type="button">
@@ -167,17 +70,19 @@
                             </div>
 
                             <p>
-                                Relleno suave con Oreo triturada
-                                y glaseado cremoso.
+                                {{ producto.descripcion }}
                             </p>
 
                             <div class="menu-tags">
-                                <span>Oreo</span>
-                                <span>Cream</span>
+                                <span>{{ producto.categoria }}</span>
+
+                                {% if producto.disponible %}
+                                    <span>Disponible</span>
+                                {% endif %}
                             </div>
 
                             <div class="menu-card-bottom">
-                                <span>$3.000</span>
+                                <span>${{ producto.precio }}</span>
 
                                 <button class="btn-cinnamon-small" type="button">
                                     Agregar
@@ -187,155 +92,31 @@
                         </div>
                     </div>
                 </div>
-
-                <div class="col-xl-6">
-                    <div class="menu-card-item">
-
-                        <div class="menu-image-wrap">
-                            <img src="{% static 'appcanela/img/pistacho.png' %}" alt="Pistacho">
-                        </div>
-
-                        <div class="menu-card-content">
-
-                            <div class="menu-top-row">
-                                <div>
-                                    <h5>Pistacho</h5>
-                                    <small>Premium</small>
-                                </div>
-
-                                <button class="favorite-btn" type="button">
-                                    <i class="bi bi-heart"></i>
-                                </button>
-                            </div>
-
-                            <p>
-                                Glaseado artesanal de pistacho
-                                con topping tostado premium.
-                            </p>
-
-                            <div class="menu-tags">
-                                <span>Pistacho</span>
-                                <span>Premium</span>
-                            </div>
-
-                            <div class="menu-card-bottom">
-                                <span>$3.500</span>
-
-                                <button class="btn-cinnamon-small" type="button">
-                                    Agregar
-                                </button>
-                            </div>
-
-                        </div>
-                    </div>
+            {% empty %}
+                <div class="col-12 text-center">
+                    <p>No hay productos disponibles por ahora.</p>
                 </div>
+            {% endfor %}
 
-                <div class="col-xl-6">
-                    <div class="menu-card-item">
-
-                        <div class="menu-image-wrap">
-                            <img src="{% static 'appcanela/img/lotus.png' %}" alt="Lotus">
-                        </div>
-
-                        <div class="menu-card-content">
-
-                            <div class="menu-top-row">
-                                <div>
-                                    <h5>Lotus</h5>
-                                    <small>Especial</small>
-                                </div>
-
-                                <button class="favorite-btn" type="button">
-                                    <i class="bi bi-heart"></i>
-                                </button>
-                            </div>
-
-                            <p>
-                                Delicioso relleno Lotus con
-                                galleta caramelizada.
-                            </p>
-
-                            <div class="menu-tags">
-                                <span>Lotus</span>
-                                <span>Caramelo</span>
-                            </div>
-
-                            <div class="menu-card-bottom">
-                                <span>$3.000</span>
-
-                                <button class="btn-cinnamon-small" type="button">
-                                    Agregar
-                                </button>
-                            </div>
-
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-xl-6">
-                    <div class="menu-card-item">
-
-                        <div class="menu-image-wrap">
-                            <img src="{% static 'appcanela/img/frutilla.png' %}" alt="Frutilla">
-                        </div>
-
-                        <div class="menu-card-content">
-
-                            <div class="menu-top-row">
-                                <div>
-                                    <h5>Frutilla</h5>
-                                    <small>Edición especial</small>
-                                </div>
-
-                                <button class="favorite-btn" type="button">
-                                    <i class="bi bi-heart"></i>
-                                </button>
-                            </div>
-
-                            <p>
-                                Cobertura suave de frutilla
-                                con crema artesanal.
-                            </p>
-
-                            <div class="menu-tags">
-                                <span>Sweet</span>
-                                <span>Berry</span>
-                            </div>
-
-                            <div class="menu-card-bottom">
-                                <span>$3.000</span>
-
-                                <button class="btn-cinnamon-small" type="button">
-                                    Agregar
-                                </button>
-                            </div>
-
-                        </div>
-                    </div>
-                </div>
-
-            </div>
         </div>
-    </section>
 
-    <section class="menu-cta">
-        <div class="container text-center">
-            <h2>¿Listo para pedir?</h2>
+    </div>
+</section>
 
-            <p>
-                Añade tus cinnamon rolls favoritos al carrito
-                y disfruta algo dulce hoy.
-            </p>
+<section class="menu-cta">
+    <div class="container text-center">
+        <h2>¿Listo para pedir?</h2>
 
-            <a href="{% url 'carrito' %}" class="btn-cinnamon">
-                Ir al carrito
-                <i class="bi bi-arrow-right"></i>
-            </a>
-        </div>
-    </section>
+        <p>
+            Añade tus cinnamon rolls favoritos al carrito
+            y disfruta algo dulce hoy.
+        </p>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+        <a href="{% url 'carrito' %}" class="btn-cinnamon">
+            Ir al carrito
+            <i class="bi bi-arrow-right"></i>
+        </a>
+    </div>
+</section>
 
-</body>
-
-</html>
+{% endblock %}
