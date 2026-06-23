@@ -722,7 +722,7 @@ footer strong { color: var(--soft-rose); }
 .input-icon-wrap {
     position: relative;
 }
-.input-icon-wrap i {
+.input-icon-wrap > i {
     position: absolute;
     left: 14px;
     top: 50%;
@@ -733,6 +733,9 @@ footer strong { color: var(--soft-rose); }
 }
 .input-icon-wrap .form-control {
     padding-left: 40px;
+}
+#passInput {
+    padding-right: 40px; 
 }
 .pass-toggle {
     position: absolute;
@@ -745,6 +748,7 @@ footer strong { color: var(--soft-rose); }
     cursor: pointer;
     font-size: 1rem;
     padding: 0;
+    z-index: 10;
 }
 .pass-toggle:hover { color: var(--cinnamon); }
 
@@ -796,4 +800,3 @@ footer strong { color: var(--soft-rose); }
 html {
     scroll-behavior: smooth;
 }
-
