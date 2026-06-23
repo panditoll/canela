@@ -1,0 +1,110 @@
+{% extends "appcanela/base.html" %}
+{% load static %}
+
+{% block title %}Mi Pedido — Cinnarolls{% endblock %}
+
+{% block content %}
+
+<div class="carrito-header">
+    <div class="container" style="max-width:640px">
+        <div class="d-flex align-items-center gap-3 mb-2">
+
+            <a href="{% url 'menu' %}" class="btn-secundario fs-5">
+                <i class="bi bi-arrow-left"></i>
+            </a>
+
+            <div>
+                <p class="carrito-eyebrow">
+                    <i class="bi bi-bag-heart-fill me-1"></i> Resumen
+                </p>
+                <h1>Mi pedido</h1>
+            </div>
+
+        </div>
+
+        <p class="carrito-fecha" id="resumen-fecha"></p>
+    </div>
+</div>
+
+<div class="carrito-body">
+    <div class="container" style="max-width:640px">
+
+        <p class="section-label mb-3">
+            <i class="bi bi-basket2-fill me-1"></i> Productos
+        </p>
+
+        {% for item in carrito %}
+            <div class="producto-card">
+                <div class="producto-card-body">
+                    <div>
+                        <p class="producto-nombre mb-0">{{ item.nombre }}</p>
+                        <span class="producto-precio">${{ item.precio }}</span>
+                    </div>
+
+                    <div class="d-flex align-items-center gap-2">
+                        <button class="qty-btn qty-btn-minus" type="button">−</button>
+                        <span class="qty-number">{{ item.cantidad }}</span>
+                        <button class="qty-btn qty-btn-plus" type="button">+</button>
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <div class="text-center py-3">
+                <p>Tu carrito está vacío en este momento.</p>
+            </div>
+        {% endfor %}
+
+        {% if carrito %}
+            <div class="ornament-divider py-3">
+                <i class="bi bi-flower1"></i>
+            </div>
+
+            <div class="contact-form-wrap resumen-pago">
+                <p class="section-label mb-3">
+                    <i class="bi bi-receipt me-1"></i> Resumen de pago
+                </p>
+
+                <div class="resumen-row">
+                    <span>Subtotal</span>
+                    <span>$6.500</span>
+                </div>
+
+                <div class="resumen-row">
+                    <span id="texto-entrega">Delivery</span>
+                    <span id="precio-entrega">$2.500</span>
+                </div>
+
+                <hr style="border-color:var(--warm-tan)">
+
+                <div class="resumen-total">
+                    <span class="resumen-total-label">Total</span>
+                    <span class="resumen-total-valor" id="precio-total">$9.000</span>
+                </div>
+            </div>
+
+            <div class="d-grid gap-3 mt-4">
+                <a href="{% url 'confirmacion' %}" class="btn-cinnamon justify-content-center">
+                    <i class="bi bi-bag-check-fill"></i> Finalizar pedido
+                </a>
+
+                <a href="{% url 'menu' %}" class="btn-secundario">
+                    <i class="bi bi-arrow-left me-1"></i> Seguir comprando
+                </a>
+            </div>
+        {% else %}
+            <div class="d-grid gap-3 mt-5">
+                <a href="{% url 'menu' %}" class="btn-cinnamon justify-content-center">
+                    <i class="bi bi-bag-plus-fill me-2"></i> Ir al menú para comprar
+                </a>
+            </div>
+        {% endif %}
+
+    </div>
+</div>
+
+<footer>
+    <p class="mb-1">© 2026 <strong>Cinnarolls</strong> — Hechos con amor, pensados para ti 🍥</p>
+    <p class="mb-0" style="font-size:.75rem">Concepción, Chile</p>
+</footer>
+
+{% endblock %}

@@ -1,0 +1,122 @@
+{% extends "appcanela/base.html" %}
+{% load static %}
+
+{% block title %}Cinnarolls | Menú{% endblock %}
+
+{% block content %}
+
+<section class="menu-header">
+    <div class="container text-center">
+
+        <p class="section-label">
+            <i class="bi bi-stars me-1"></i>
+            Nuestro menú
+        </p>
+
+        <h1 class="section-title">
+            Cinnamon Rolls Artesanales
+        </h1>
+
+        <p class="menu-subtitle">
+            Preparados diariamente con ingredientes frescos,
+            glaseados suaves y toppings irresistibles.
+        </p>
+
+    </div>
+</section>
+
+<section class="menu-filters">
+    <div class="container">
+
+        <div class="filters-wrapper">
+            <button class="filter-btn active" type="button">Todos</button>
+            <button class="filter-btn" type="button">Clásicos</button>
+            <button class="filter-btn" type="button">Chocolate</button>
+            <button class="filter-btn" type="button">Premium</button>
+            <button class="filter-btn" type="button">Especiales</button>
+        </div>
+
+    </div>
+</section>
+
+<section class="menu-section pb-5">
+    <div class="container">
+
+        <div class="row g-4">
+
+            {% for producto in productos %}
+                <div class="col-xl-6">
+                    <div class="menu-card-item">
+
+                        <div class="menu-image-wrap">
+                            {% if producto.imagen %}
+                                <img src="{{ producto.imagen.url }}" alt="{{ producto.nombre }}">
+                            {% else %}
+                                <img src="{% static 'appcanela/img/logo.png' %}" alt="{{ producto.nombre }}">
+                            {% endif %}
+                        </div>
+
+                        <div class="menu-card-content">
+
+                            <div class="menu-top-row">
+                                <div>
+                                    <h5>{{ producto.nombre }}</h5>
+                                    <small>{{ producto.categoria }}</small>
+                                </div>
+
+                                <button class="favorite-btn" type="button">
+                                    <i class="bi bi-heart"></i>
+                                </button>
+                            </div>
+
+                            <p>
+                                {{ producto.descripcion }}
+                            </p>
+
+                            <div class="menu-tags">
+                                <span>{{ producto.categoria }}</span>
+
+                                {% if producto.disponible %}
+                                    <span>Disponible</span>
+                                {% endif %}
+                            </div>
+
+                            <div class="menu-card-bottom">
+                                <span>${{ producto.precio }}</span>
+
+                                <button class="btn-cinnamon-small" type="button">
+                                    Agregar
+                                </button>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            {% empty %}
+                <div class="col-12 text-center">
+                    <p>No hay productos disponibles por ahora.</p>
+                </div>
+            {% endfor %}
+
+        </div>
+
+    </div>
+</section>
+
+<section class="menu-cta">
+    <div class="container text-center">
+        <h2>¿Listo para pedir?</h2>
+
+        <p>
+            Añade tus cinnamon rolls favoritos al carrito
+            y disfruta algo dulce hoy.
+        </p>
+
+        <a href="{% url 'carrito' %}" class="btn-cinnamon">
+            Ir al carrito
+            <i class="bi bi-arrow-right"></i>
+        </a>
+    </div>
+</section>
+
+{% endblock %}
